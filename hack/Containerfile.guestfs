@@ -1,0 +1,37 @@
+# Self-contained libguestfs-tools image for OpenShift / OKD (no Red Hat Registry login required).
+# Note: coreutils is intentionally omitted because CentOS Stream 9 ships coreutils-single.
+# chmod -R a+rX ensures OpenShift restricted-v2 random UIDs can read the fixed appliance.
+#
+# Build:
+#   podman build --format docker -t vmfix-guestfs:local -f hack/Containerfile.guestfs hack
+#
+# Push to CRC/OKD internal registry:
+#   REGISTRY=$(oc get route default-route -n openshift-image-registry -o jsonpath='{.spec.host}')
+#   podman login -u "$(oc whoami)" -p "$(oc whoami -t)" --tls-verify=false "$REGISTRY"
+#   podman tag localhost/vmfix-guestfs:local "${REGISTRY}/vmfix-test/vmfix-guestfs:local"
+#   podman push --tls-verify=false "${REGISTRY}/vmfix-test/vmfix-guestfs:local"
+#
+# Use with oc-vmfix:
+#   --guestfs-image image-registry.openshift-image-registry.svc:5000/vmfix-test/vmfix-guestfs:local
+
+FROM quay.io/centos/centos:stream9
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+      guestfs-tools \
+      libguestfs-xfs \
+      supermin \
+      kernel-core \
+      qemu-kvm-core \
+      e2fsprogs \
+      xfsprogs \
+      lvm2 \
+      dosfstools && \
+    mkdir -p /opt/guestfs-appliance && \
+    LIBGUESTFS_BACKEND=direct libguestfs-make-fixed-appliance /opt/guestfs-appliance && \
+    chmod -R a+rX /opt/guestfs-appliance && \
+    ls -lh /opt/guestfs-appliance && \
+    dnf clean all
+
+ENV LIBGUESTFS_BACKEND=direct
+ENV LIBGUESTFS_PATH=/opt/guestfs-appliance
+ENV TMPDIR=/tmp

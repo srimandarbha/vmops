@@ -1,0 +1,42 @@
+apiVersion: vmfix.vmops.io/v1alpha1
+kind: RemediationPlan
+metadata:
+  namespace: app-prod
+  vmName: web-01
+options:
+  snapshotBefore: true
+  restartVM: true
+  waitForAgent: true
+  agentTimeoutSeconds: 300
+  selinuxRelabel: true
+  useKVM: true
+  guestfsImage: "" # optional override; defaults to cluster/virtctl guestfs image
+fixes:
+  rootPassword:
+    enabled: true
+    expireOnFirstLogin: true
+    # Password is supplied via --password-secret, --password-file, or interactive prompt
+  network:
+    enabled: true
+    interfaceName: ens192
+    macAddress: "" # auto-detected from VM spec if empty
+    syncProfiles: true # sync matching ifcfg-* / .nmconnection and comment conflicting 70-persistent-net.rules
+    activateOnBoot: true
+  kernel:
+    enabled: false
+    targetKernel: "" # e.g. 5.14.0-362.8.1.el9_3.x86_64
+    rebuildInitramfs: true
+  fstab:
+    action: none # none | nofail-nonroot | custom
+    edits: []
+    # Example custom edits:
+    # - match: "/mnt/old-vmware-share"
+    #   operation: comment # comment | nofail | replace | add
+    # - match: "/dev/sdb1"
+    #   operation: nofail
+    # - operation: add
+    #   newLine: "UUID=xxxx-xxxx /data xfs defaults,nofail 0 0"
+  guestAgent:
+    enabled: true
+    mode: firstboot # firstboot | offline-rpm
+    rpmPVC: "" # required only when mode is offline-rpm

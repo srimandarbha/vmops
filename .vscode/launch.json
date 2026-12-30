@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "oc-vmfix: help",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/oc-vmfix",
+      "args": [
+        "--help"
+      ]
+    },
+    {
+      "name": "oc-vmfix: template csv",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/oc-vmfix",
+      "args": [
+        "template",
+        "csv"
+      ]
+    },
+    {
+      "name": "oc-vmfix: single vm dry-run",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/oc-vmfix",
+      "args": [
+        "<vm-name>",
+        "-n",
+        "<namespace>",
+        "--interface",
+        "ens192",
+        "--reset-root-password",
+        "--install-qga",
+        "--dry-run"
+      ]
+    },
+    {
+      "name": "oc-vmfix: bulk dry-run (examples/vms.csv)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/oc-vmfix",
+      "args": [
+        "bulk",
+        "-f",
+        "${workspaceFolder}/examples/vms.csv",
+        "--dry-run"
+      ]
+    }
+  ]
+}

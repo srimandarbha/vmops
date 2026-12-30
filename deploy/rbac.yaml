@@ -1,0 +1,44 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: oc-vmfix-operator
+  labels:
+    app.kubernetes.io/name: oc-vmfix
+    app.kubernetes.io/component: rbac
+rules:
+  - apiGroups: ["kubevirt.io"]
+    resources: ["virtualmachines"]
+    verbs: ["get", "patch"] # stop/start VM and record vmfix.vmops.io/* annotations
+  - apiGroups: ["kubevirt.io"]
+    resources: ["virtualmachineinstances"]
+    verbs: ["get"] # check running state and AgentConnected condition
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["get"] # detect Block vs Filesystem volumeMode
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["create", "get", "list", "delete"] # run/watch/cleanup guestfs Jobs
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["list", "get"] # locate guestfs pod and stream/collect logs
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "delete"] # temporary root password Secret (optional if using --password-secret)
+  - apiGroups: ["snapshot.storage.k8s.io"]
+    resources: ["volumesnapshots"]
+    verbs: ["create", "get", "list"] # pre-change snapshot & plan-hash reuse (optional if not using --snapshot-before)
+---
+# Example namespace-scoped binding (uncomment and replace namespace/user):
+# apiVersion: rbac.authorization.k8s.io/v1
+# kind: RoleBinding
+# metadata:
+#   name: oc-vmfix-operator-binding
+#   namespace: target-vm-namespace
+# roleRef:
+#   apiGroup: rbac.authorization.k8s.io
+#   kind: ClusterRole
+#   name: oc-vmfix-operator
+# subjects:
+#   - kind: User
+#     apiGroup: rbac.authorization.k8s.io
+#     name: your-username

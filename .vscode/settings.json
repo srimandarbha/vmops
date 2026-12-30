@@ -1,0 +1,23 @@
+{
+  "go.useLanguageServer": true,
+  "go.lintTool": "go",
+  "go.lintFlags": [
+    "vet"
+  ],
+  "go.testFlags": [
+    "-v"
+  ],
+  "go.formatTool": "gofmt",
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "files.associations": {
+    "*.plan.yaml": "yaml",
+    "*.spec.md": "markdown"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

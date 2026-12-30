@@ -1,0 +1,5 @@
+namespace,vm_name,interface_name,mac_override,reset_root_pw,expire_root_pw,pw_version,install_qga,qga_mode,qga_rpm_pvc,kernel,rebuild_initramfs,fstab_action,snapshot,selinux_relabel
+app-prod,web-01,ens192,,true,true,v1,true,firstboot,,,false,nofail-nonroot,true,true
+app-prod,web-02,ens192,,true,true,v1,true,firstboot,,,false,nofail-nonroot,true,true
+db-prod,pg-01,ens224,52:54:00:ab:cd:ef,true,false,v1,true,firstboot,,5.14.0-362.8.1.el9_3.x86_64,true,none,true,true
+airgap-ns,legacy-01,ens192,,true,false,v1,true,offline-rpm,qga-rpms-pvc,,false,none,true,true

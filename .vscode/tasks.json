@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "oc-vmfix: build",
+      "type": "shell",
+      "command": "make build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "oc-vmfix: test",
+      "type": "shell",
+      "command": "go test -v ./...",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "oc-vmfix: vet",
+      "type": "shell",
+      "command": "go vet ./...",
+      "group": "build",
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "oc-vmfix: install",
+      "type": "shell",
+      "command": "make install",
+      "group": "build",
+      "problemMatcher": "$go"
+    }
+  ]
+}
